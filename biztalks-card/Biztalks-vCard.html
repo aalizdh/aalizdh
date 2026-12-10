@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f2">
+  <meta name="description" content="کارت ارتباطی و تجاری علی علیزاده | مدیر عملیات برنامه ویدئوکست بیزتاکس (BizTalks)">
+  <title>علی علیزاده | بیزتاکس - مدیر عملیات</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
+  <style>
+    :root {
+      --paper: #f7f5f2;
+      --surface: #fffefd;
+      --ink: #20212a;
+      --muted: #696b75;
+      --soft: #92939b;
+      --line: #e6e2de;
+      --accent: #c7192d;
+      --accent-dark: #97172a;
+      --accent-soft: #f8e9eb;
+      --green: #54796c;
+      --green-soft: #eaf1ed;
+      --shadow: 0 24px 70px rgba(39, 30, 27, .07);
+      --r-lg: 26px;
+      --r-md: 17px;
+      --r-sm: 11px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 44px) clamp(14px, 4vw, 32px);
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* پس‌زمینه هندسی مینیمال */
+    body::before {
+      content: "";
+      position: fixed;
+      width: min(52vw, 640px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(199, 25, 45, .09);
+      border-radius: 50%;
+      inset-inline-start: -22vw;
+      top: 6%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      width: min(30vw, 360px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(84, 121, 108, .12);
+      border-radius: 50%;
+      inset-inline-end: -10vw;
+      bottom: 4%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .shell {
+      width: min(1040px, 100%);
+      padding: clamp(22px, 3.8vw, 46px);
+      border: 1px solid rgba(226, 221, 216, .92);
+      border-radius: var(--r-lg);
+      background: rgba(255, 254, 253, .95);
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .shell::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 4px;
+      background: linear-gradient(180deg, transparent, rgba(199, 25, 45, .28), transparent);
+    }
+
+    /* نوار بالایی */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .qr-trigger:hover {
+      border-color: #d9b6bb;
+      color: var(--accent);
+      background: #fff8f8;
+    }
+    .qr-trigger svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* بلوک اول: کارت معرفی فردی */
+    .identity-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbf9f7 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: clamp(22px, 3vw, 30px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .identity-main {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(32, 33, 42, .12);
+    }
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(199, 25, 45, .35);
+      pointer-events: none;
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-fallback {
+      display: none;
+      width: 34px;
+      height: 34px;
+      stroke: #f3c4ca;
+      fill: none;
+      stroke-width: 1.6;
+    }
+
+    .identity-text {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .identity-text .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 6px;
+    }
+    .identity-text .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .identity-text h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 850;
+      letter-spacing: -.5px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .identity-text .role {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    /* شبکه سه‌ستونه کارت‌ها */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .col-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .col-card:hover {
+      border-color: #dfd7d2;
+      box-shadow: 0 12px 30px rgba(39, 30, 27, .04);
+    }
+
+    .col-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--soft);
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .col-title {
+      margin: 0 0 16px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* آیتم‌های ارتباطی */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: #fcfbfa;
+      text-decoration: none;
+      color: var(--ink);
+      transition: all .2s ease;
+    }
+    .contact-item:hover {
+      border-color: #d9b6bb;
+      background: #fff8f8;
+    }
+
+    .contact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #efcdd1;
+      background: #fff8f8;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .icon-box.green {
+      border-color: #d3e2da;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .icon-box svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-meta small {
+      display: block;
+      font-size: 11px;
+      color: var(--soft);
+      margin-bottom: 1px;
+    }
+    .contact-meta span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: plaintext;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-mini {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      flex: none;
+      transition: all .15s;
+    }
+    .copy-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .messenger-box {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .messenger-box p {
+      margin: 0 0 8px 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #faf8f6;
+      color: #4f5059;
+      direction: ltr;
+    }
+
+    /* ستون برنامه و رسانه‌ها (تک‌ستونه: هر مستطیل در یک خط) */
+    .channel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: #fcfbfa;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      transition: all .18s ease;
+    }
+    .channel-btn:hover {
+      border-color: #d9b6bb;
+      color: var(--accent);
+      background: #fff8f8;
+      transform: translateX(-2px);
+    }
+    .channel-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--soft);
+      fill: none;
+      stroke-width: 1.8;
+      flex: none;
+    }
+    .channel-btn:hover svg { stroke: var(--accent); }
+
+    .stat-note {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: var(--r-sm);
+      background: var(--green-soft);
+      border: 1px solid #d7e5dd;
+      color: #3d5a50;
+      font-size: 12px;
+    }
+    .stat-pill b {
+      font-weight: 850;
+    }
+
+    /* ستون مشارکت */
+    .collab-desc {
+      margin: 0 0 16px 0;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .collab-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: background .2s, transform .2s;
+    }
+    .collab-cta:hover {
+      background: #303240;
+      transform: translateY(-1px);
+    }
+    .collab-cta strong {
+      display: block;
+      font-size: 13px;
+    }
+    .collab-cta svg {
+      width: 18px;
+      height: 18px;
+      stroke: #f3c4ca;
+      fill: none;
+      stroke-width: 1.9;
+      flex: none;
+    }
+
+    .office-box {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: #faf8f6;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .office-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .office-row a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      direction: ltr;
+    }
+    .office-row a:hover { color: var(--accent); }
+
+    /* فوتر */
+    .footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      font-size: 12px;
+      color: var(--soft);
+    }
+
+    /* مودال QR Code */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 33, 42, .45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      width: min(360px, 100%);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+    }
+    .modal-card h3 {
+      margin: 0 0 18px 0;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .qr-frame {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 20px auto;
+      padding: 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line);
+      background: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .btn-close-modal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 28px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-close-modal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff8f8;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- آیکون‌های خطی SVG -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-2l-5-2-2 3a15 15 0 0 1-7-7l3-2-3-6Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.6-.8L4 20l1.2-3.8A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8 11.5h8M8 14.5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="m10 13 11-10"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a7 7 0 0 1 14 0v1"/></symbol>
+  </svg>
+
+  <main class="shell">
+    <!-- هدر -->
+    <header class="topbar">
+      <a class="brand-logo-link" href="https://biztalks.ir/" target="_blank" rel="noopener noreferrer" aria-label="وب‌سایت بیزتاکس">
+        <img src="Biztalks - Logo - black.png" alt="BizTalks Logo" class="brand-logo-img">
+      </a>
+
+      <button type="button" class="qr-trigger" id="openQrBtn">
+        <svg><use href="#i-qr"/></svg>
+        <span>نمایش QR کارت</span>
+      </button>
+    </header>
+
+    <!-- بلوک اول: کارت معرفی فردی -->
+    <section class="identity-card" aria-label="معرفی">
+      <div class="identity-main">
+        <div class="avatar-ring">
+          <!-- عکس شخصی خود را با نام profile.jpg در همین پوشه قرار دهید -->
+          <img src="profile.jpg" alt="علی علیزاده" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg class="avatar-fallback" aria-hidden="true"><use href="#i-user"/></svg>
+        </div>
+        <div class="identity-text">
+          <div class="eyebrow">کارت ارتباطی و تجاری</div>
+          <h1>علی علیزاده</h1>
+          <p class="role">مدیر عملیات</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- سه ستون اصلی -->
+    <section class="grid-3" aria-label="مسیرهای دسترسی">
+
+      <!-- ستون ۱: راه‌های ارتباط سریع -->
+      <article class="col-card">
+        <div class="col-label">01 / DIRECT CONTACT</div>
+        <h2 class="col-title">راه‌های ارتباط سریع</h2>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <a class="contact-item-left" href="tel:+989129360544" style="text-decoration:none;color:inherit;flex:1">
+              <div class="icon-box"><svg><use href="#i-phone"/></svg></div>
+              <div class="contact-meta">
+                <small>تماس مستقیم</small>
+                <span>09129360544</span>
+              </div>
+            </a>
+            <button type="button" class="copy-mini" data-copy="09129360544">کپی</button>
+          </div>
+
+          <a class="contact-item" href="https://wa.me/989129360544" target="_blank" rel="noopener noreferrer">
+            <div class="contact-item-left">
+              <div class="icon-box green"><svg><use href="#i-message"/></svg></div>
+              <div class="contact-meta">
+                <small>گفت‌وگو در واتس‌اپ</small>
+                <span>WhatsApp</span>
+              </div>
+            </div>
+            <svg width="16" height="16" stroke="#92939b" fill="none" stroke-width="1.8"><use href="#i-arrow-up-right"/></svg>
+          </a>
+
+          <a class="contact-item" href="https://t.me/A_Alizdh" target="_blank" rel="noopener noreferrer">
+            <div class="contact-item-left">
+              <div class="icon-box"><svg><use href="#i-send"/></svg></div>
+              <div class="contact-meta">
+                <small>پیام در تلگرام</small>
+                <span>Telegram</span>
+              </div>
+            </div>
+            <svg width="16" height="16" stroke="#92939b" fill="none" stroke-width="1.8"><use href="#i-arrow-up-right"/></svg>
+          </a>
+
+          <a class="contact-item" href="https://ble.ir/a_alizdh" target="_blank" rel="noopener noreferrer">
+            <div class="contact-item-left">
+              <div class="icon-box green"><svg><use href="#i-message"/></svg></div>
+              <div class="contact-meta">
+                <small>پیام‌رسان بله</small>
+                <span>بله</span>
+              </div>
+            </div>
+            <svg width="16" height="16" stroke="#92939b" fill="none" stroke-width="1.8"><use href="#i-arrow-up-right"/></svg>
+          </a>
+
+          <div class="contact-item">
+            <a class="contact-item-left" href="mailto:aalizadeh.ee@gmail.com" style="text-decoration:none;color:inherit;flex:1">
+              <div class="icon-box"><svg><use href="#i-mail"/></svg></div>
+              <div class="contact-meta">
+                <small>ایمیل مستقیم</small>
+                <span>aalizadeh.ee@gmail.com</span>
+              </div>
+            </a>
+            <button type="button" class="copy-mini" data-copy="aalizadeh.ee@gmail.com">کپی</button>
+          </div>
+        </div>
+
+        <div class="messenger-box">
+          <p>همچنین در دسترس با همان شماره در:</p>
+          <div class="badge-row">
+            <span class="badge-pill">Eitaa</span>
+            <span class="badge-pill">Rubika</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ستون ۲: برنامه بیزتاکس و رسانه‌ها -->
+      <article class="col-card">
+        <div class="col-label">02 / SHOW & CHANNELS</div>
+        <h2 class="col-title">برنامه بیزتاکس</h2>
+
+        <div class="channel-stack">
+          <a class="channel-btn" href="https://www.aparat.com/biztalks" target="_blank" rel="noopener noreferrer">
+            <span>آپارات</span>
+            <svg><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="channel-btn" href="https://www.youtube.com/@biztalks-show" target="_blank" rel="noopener noreferrer">
+            <span>Youtube</span>
+            <svg><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="channel-btn" href="https://instagram.com/biztalks.ir" target="_blank" rel="noopener noreferrer">
+            <span>instagram</span>
+            <svg><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="channel-btn" href="https://biztalks.ir/" target="_blank" rel="noopener noreferrer">
+            <span>وب‌سایت</span>
+            <svg><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="channel-btn" href="https://telegram.me/biztalks_ir" target="_blank" rel="noopener noreferrer">
+            <span>Telegram</span>
+            <svg><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+
+        <div class="stat-note">
+          <div class="stat-pill">
+            <span>بازدید کل کانال آپارات</span>
+            <b>+۲۰۰ هزار</b>
+          </div>
+        </div>
+      </article>
+
+      <!-- ستون ۳: مشارکت در بیزتاکس -->
+      <article class="col-card">
+        <div class="col-label">03 / COLLABORATION</div>
+        <h2 class="col-title">مشارکت در بیزتاکس</h2>
+
+        <p class="collab-desc">
+          بیزتاکس برنامه‌ای گفت‌وگومحور درباره تجربه‌ها و چالش‌های واقعی کسب‌وکار در ایران است. برای پیشنهاد مهمان، اسپانسری یا تولید محتوای اختصاصی در ارتباط باشید.
+        </p>
+
+        <a class="collab-cta" href="https://biztalks.ir/sponsor/" target="_blank" rel="noopener noreferrer">
+          <strong>جهت همکاری‌های بیشتر کلیک کنید</strong>
+          <svg><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <div class="office-box">
+          <div class="office-row">
+            <span>تلفن دفتر بیزتاکس:</span>
+            <a href="tel:02122968244">۰۲۱-۲۲۹۶۸۲۴۴</a>
+          </div>
+          <div class="office-row">
+            <span>ایمیل رسمی برنامه:</span>
+            <a href="mailto:Info@biztalks.ir">Info@biztalks.ir</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- خط پایین صفحه -->
+    <footer class="footer">
+      <span>بیزتاکس - مدیر عملیات</span>
+    </footer>
+  </main>
+
+  <!-- مودال نمایش QR Code -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card">
+      <h3 id="qrTitle">QR Code کارت دیجیتال بیزتاکس</h3>
+      <div class="qr-frame">
+        <img id="qrImg" src="" alt="QR Code بیزتاکس">
+      </div>
+      <button type="button" class="btn-close-modal" id="closeQrBtn">بستن</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const targetUrl = "https://aalizdh.github.io/aalizdh/biztalks-card/";
+
+      // ۱. دکمه‌های کپی سریع شماره و ایمیل
+      document.querySelectorAll(".copy-mini").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = btn.textContent;
+            btn.textContent = "کپی شد";
+            btn.style.borderColor = "var(--green)";
+            btn.style.color = "var(--green)";
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.style.borderColor = "";
+              btn.style.color = "";
+            }, 1600);
+          } catch (e) {
+            prompt("برای کپی کردن متن زیر را انتخاب کنید:", text);
+          }
+        });
+      });
+
+      // ۲. مدیریت پنجره QR Code
+      const qrModal = document.getElementById("qrModal");
+      const openQrBtn = document.getElementById("openQrBtn");
+      const closeQrBtn = document.getElementById("closeQrBtn");
+      const qrImg = document.getElementById("qrImg");
+
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&color=20212a&bgcolor=ffffff&data=${encodeURIComponent(targetUrl)}`;
+      qrImg.src = qrApiUrl;
+
+      openQrBtn.addEventListener("click", () => qrModal.classList.add("open"));
+      closeQrBtn.addEventListener("click", () => qrModal.classList.remove("open"));
+      qrModal.addEventListener("click", (e) => {
+        if (e.target === qrModal) qrModal.classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>

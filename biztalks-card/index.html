@@ -511,7 +511,7 @@
     }
     .office-row a:hover { color: var(--accent); }
 
-    /* فوتر */
+/* فوتر */
     .footer {
       margin-top: 24px;
       padding-top: 18px;
@@ -726,14 +726,6 @@
             <button type="button" class="copy-mini" data-copy="aalizadeh.ee@gmail.com">کپی</button>
           </div>
         </div>
-
-        <div class="messenger-box">
-          <p>همچنین در دسترس با همان شماره در:</p>
-          <div class="badge-row">
-            <span class="badge-pill">Eitaa</span>
-            <span class="badge-pill">Rubika</span>
-          </div>
-        </div>
       </article>
 
       <!-- ستون ۲: برنامه بیزتاکس و رسانه‌ها -->
@@ -800,9 +792,13 @@
 
     </section>
 
-    <!-- خط پایین صفحه -->
+<!-- خط پایین صفحه -->
     <footer class="footer">
       <span>بیزتاکس - مدیر عملیات</span>
+      <span class="view-counter" id="viewCounter" title="تعداد مشاهده صفحه">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>تعداد بازدید: <b id="viewCountVal">۰</b></span>
+      </span>
     </footer>
   </main>
 
@@ -856,6 +852,42 @@
       qrModal.addEventListener("click", (e) => {
         if (e.target === qrModal) qrModal.classList.remove("open");
       });
+
+    // ۳. شمارنده بازدید صفحه با سرور پشتیبان
+      (async () => {
+        const counterBox = document.getElementById("viewCounter");
+        const counterVal = document.getElementById("viewCountVal");
+        if (!counterBox || !counterVal) return;
+
+        const sessionKey = "biztalks_card_viewed";
+        const alreadyCounted = sessionStorage.getItem(sessionKey);
+
+        const endpoints = [
+          alreadyCounted
+            ? "https://api.counterapi.dev/v1/aalizdh-biztalks/card-views"
+            : "https://api.counterapi.dev/v1/aalizdh-biztalks/card-views/up",
+          alreadyCounted
+            ? "https://abacus.jasoncameron.dev/get/aalizdh-biztalks/card-views"
+            : "https://abacus.jasoncameron.dev/hit/aalizdh-biztalks/card-views"
+        ];
+
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const total = typeof data.count === "number" ? data.count : data.value;
+            if (typeof total === "number") {
+              if (!alreadyCounted) sessionStorage.setItem(sessionKey, "1");
+              counterVal.textContent = new Intl.NumberFormat("fa-IR").format(total);
+              counterBox.classList.add("visible");
+              break;
+            }
+          } catch (e) {
+            // رفتن به سرور پشتیبان در صورت خطای شبکه
+          }
+        }
+      })();
     })();
   </script>
 </body>
